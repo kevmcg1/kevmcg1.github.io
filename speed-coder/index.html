@@ -2497,5 +2497,41 @@ button,input,select,summary,[role=button]{touch-action:manipulation}
 b.addEventListener('click',function(){n.hidden=true;});b.focus();})();
 </script>
 <footer class="foot"><span>Speed Programmer is released under GitHub’s <a href="https://github.com/github/choosealicense.com/blob/gh-pages/_licenses/cc0-1.0.txt" target="_blank" rel="license noopener noreferrer">Creative Commons Zero v1.0 Universal</a> license. All rights reserved.</span></footer>
+<style>
+/* SMOOTH pass: logo in Bebas Neue, soft intro, eased conversions */
+.brand,.cheat-title,.wz-head h3,.cs-head h3,.fix-head h3{font-family:'Bebas Neue','Inter',sans-serif!important;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-synthesis:none}
+.brand i{font-family:'Bebas Neue','Inter',sans-serif;font-style:normal}
+#alphaNotice{animation:smIn .55s cubic-bezier(.2,.7,.3,1) backwards;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+#alphaNotice .an-box{animation:smBox .6s cubic-bezier(.2,.7,.3,1) backwards;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+#alphaNotice.out{opacity:0;pointer-events:none}
+#alphaNotice.out .an-box{transform:translateY(8px) scale(.98)}
+#alphaNotice button{background:transparent!important;color:#fff!important;border:1.5px solid #e06c75!important;transition:background-color .25s ease,border-color .25s ease,transform .2s ease}
+#alphaNotice button:hover{background:rgba(224,108,117,.14)!important;filter:none}
+@keyframes smIn{from{opacity:0}to{opacity:1}}
+@keyframes smBox{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes smSwap{from{opacity:.15;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sm-swap{animation:smSwap .32s cubic-bezier(.2,.7,.3,1) both}
+@media (prefers-reduced-motion:reduce){#alphaNotice,#alphaNotice .an-box,.sm-swap{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var n=document.getElementById('alphaNotice');
+  if(n){ n.addEventListener('click',function(e){ if(e.target.id!=='anGo'&&!e.target.closest('#anGo'))return; if(n.classList.contains('out'))return; e.stopImmediatePropagation(); n.classList.add('out'); setTimeout(function(){n.hidden=true;},reduce?0:480); },true);
+    n.addEventListener('keydown',function(e){ if(e.key==='Escape'){ document.getElementById('anGo').click(); } }); }
+  function swap(el){ if(reduce||!el)return; el.classList.remove('sm-swap'); void el.offsetWidth; el.classList.add('sm-swap'); }
+  ['units-badge','status-pill','shaft-pts','shaft-msg','wz-pts','wz-msg'].forEach(function(id){ var el=document.getElementById(id); if(!el)return; var last=el.textContent; new MutationObserver(function(){ var t=el.textContent; if(t!==last){ last=t; swap(el); } }).observe(el,{childList:true,characterData:true,subtree:true}); });
+  var hint=document.querySelector('.hint-row'); if(hint){ var lh=hint.textContent; new MutationObserver(function(){ if(hint.textContent!==lh){ lh=hint.textContent; swap(hint);} }).observe(hint,{childList:true,characterData:true,subtree:true}); }
+  /* editor: a soft fade when the program text is replaced by a button, sample or conversion (typing is untouched) */
+  var ed=document.getElementById('editor'), wrap=ed&&ed.parentElement;
+  if(ed&&wrap&&!reduce){ var d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value'); Object.defineProperty(ed,'value',{get:function(){return d.get.call(this);},set:function(v){ var ch=d.get.call(this)!==v; d.set.call(this,v); if(ch&&document.activeElement!==ed||ch&&!ed._typing){ wrap.animate([{opacity:.35},{opacity:1}],{duration:320,easing:'cubic-bezier(.2,.7,.3,1)'}); } },configurable:true});
+    ed.addEventListener('input',function(){ ed._typing=true; clearTimeout(ed._tt); ed._tt=setTimeout(function(){ed._typing=false;},60); }); }
+  /* shaft numbers glide to their converted values when Inch/Metric is pressed */
+  var box=document.getElementById('shaft-steps'), flag=0, prev={};
+  function snap(){ var o={}; if(!box)return o; box.querySelectorAll('.shaft-row,[data-i]').forEach(function(r,i){ r.querySelectorAll('input[data-f]').forEach(function(inp){ o[i+inp.dataset.f]=inp.value; }); }); return o; }
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.shaft-units button')){ prev=snap(); flag=Date.now(); } },true);
+  if(box&&!reduce){ new MutationObserver(function(){ if(Date.now()-flag>900)return; var rows=box.querySelectorAll('.shaft-row,[data-i]'); rows.forEach(function(r,i){ r.querySelectorAll('input[data-f]').forEach(function(inp){ var from=parseFloat(prev[i+inp.dataset.f]),to=parseFloat(inp.value); if(isNaN(from)||isNaN(to)||from===to)return; var str=inp.value,dec=(str.split('.')[1]||'').length,t0=performance.now(),D=520; inp.value=from.toFixed(dec); (function f(t){ var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3); inp.value=k>=1?str:(from+(to-from)*e).toFixed(dec); if(k<1)requestAnimationFrame(f); })(t0); }); }); }).observe(box,{childList:true}); }
+})();
+</script>
 </body>
 </html>
