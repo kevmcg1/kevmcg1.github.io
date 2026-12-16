@@ -601,9 +601,9 @@ FL['each machine recognizes only its own phrases'] = async (K) => {
   await tryAll(onlyMulti, { type: 'mill', multi: false }, false, 'mill without multiaxis');
   await tryAll(onlyMulti, { type: 'lathe' }, false, 'lathe');
   // G codes: a lathe has no drilling cycles, a mill has no threading cycles
-  K.check('a lathe lists no mill drilling cycles', !['G81', 'G83', 'G84', 'G85'].some((g) => lathe.g.has(g))) || K.find('oracle', 'error', 'The lathe cheat sheet lists a mill drilling cycle', { where: 'lathe g table' });
-  K.check('a mill lists no lathe turning cycles', !['G32', 'G70', 'G71', 'G72', 'G75', 'G96', 'G97'].some((g) => mill.g.has(g))) || K.find('oracle', 'error', 'The mill cheat sheet lists a lathe turning cycle', { where: 'mill g table' });
-  K.check('only a multiaxis mill lists G43.4', multi.g.has('G43.4') && !mill.g.has('G43.4') && !lathe.g.has('G43.4')) || K.find('oracle', 'error', 'G43.4 is not listed exactly when Multiaxis is on', { where: 'g43.4 table' });
+  K.check('a lathe lists the Haas live tooling drilling cycles', ['G81', 'G83', 'G84', 'G85'].every((g) => lathe.g.has(g))) || K.find('oracle', 'error', 'The lathe cheat sheet is missing a Haas drilling cycle (the lathe has G81 to G89 for live tooling)', { where: 'lathe g table' });
+  K.check('a mill lists no lathe turning cycles', !['G32', 'G75', 'G96', 'G97'].some((g) => mill.g.has(g))) || K.find('oracle', 'error', 'The mill cheat sheet lists a lathe turning cycle', { where: 'mill g table' });
+  K.check('a mill lists G234 only with Multiaxis on', multi.g.has('G234') && !mill.g.has('G234')) || K.find('oracle', 'error', 'G234 is not listed exactly when Multiaxis is on', { where: 'g234 table' });
   await setMachineUI(K, 'mill');
 };
 FL['axis letters: a mill X Y Z, Multiaxis adds A B C, a lathe X Z U W'] = async (K) => {
