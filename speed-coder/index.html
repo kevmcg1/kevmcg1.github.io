@@ -1088,7 +1088,11 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
 const CATLABEL = { 'Natural Language': 'Plain words', 'Shortcut': 'Shortcuts', 'G-Code': 'G-codes', 'M-Code': 'M-codes' }; const catName = (c) => CATLABEL[c] || c;
     let chips = `<button type="button" data-cat="" aria-pressed="${cheatCat === ''}">Everything<b>${items.length}</b></button>`;
     for (const [cat, n] of counts) chips += `<button type="button" data-cat="${escapeHtml(cat)}" aria-pressed="${cheatCat === cat}">${escapeHtml(catName(cat))}<b>${n}</b></button>`;
-    cheatCats.innerHTML = chips;
+    { /* keep the same chip buttons so the pressed state can glide instead of snap */
+      const sig = chips.replace(/ aria-pressed="(true|false)"/g, '');
+      if (cheatCats.dataset.sig === sig) cheatCats.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cheatCat)));
+      else { cheatCats.innerHTML = chips; cheatCats.dataset.sig = sig; }
+    }
     let html = '';
     let lastGroup = '', shown = 0, open = false;
     const KIND = { 'Natural Language': 'Phrase', 'Shortcut': 'Shortcut', 'G-Code': 'G-code', 'M-Code': 'M-code' };
