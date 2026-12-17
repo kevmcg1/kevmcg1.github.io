@@ -18,8 +18,8 @@
     --accent-dim: #e06c7518;
     --text: #cdd9e5;
     --text-dim: #7d8794;
-    --font-mono: 'Roboto', 'Segoe UI', system-ui, sans-serif;
-    --font-ui:   'Roboto', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Inter', system-ui, sans-serif;
+    --font-ui:   'Inter', system-ui, sans-serif;
     --syn-gcode:   #56b6c2;
     --syn-mcode:   #e5c07b;
     --syn-axis:    #e06c75;
@@ -117,7 +117,7 @@
   .cheat-item { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; border-radius: 9px; background: var(--s-raise); border: 1px solid var(--s-line); transition: border-color .2s ease, background-color .2s ease; }
   .cheat-item:hover { border-color: #3a3e45; background: #202327; }
   .cheat-item.quick-setup { border-color: color-mix(in srgb, var(--s-gold) 30%, transparent); }
-  .cheat-code { font: 600 12.5px ui-monospace, 'DM Mono', Consolas, monospace; color: #9ec0f7; word-break: break-word; min-width: 0; font-style: normal; }
+  .cheat-code { font: 600 12.5px 'Inter', system-ui, sans-serif; color: #9ec0f7; word-break: break-word; min-width: 0; font-style: normal; }
   .cheat-desc { font-size: 12px; line-height: 1.4; color: var(--s-muted); word-break: break-word; text-align: left; font-style: normal; }
   .cheat-item.quick-setup .cheat-code::after { content: "QUICK"; margin-left: 8px; padding: 1px 6px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--s-gold) 55%, transparent); color: var(--s-gold); font: 800 8.5px/1.4 'Inter', sans-serif; letter-spacing: .09em; vertical-align: 1px; }
   .cheat-empty { color: var(--s-muted); font-size: 12.5px; padding: 16px 6px; text-align: center; }
@@ -205,13 +205,13 @@
   .shaft-row.head { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--s-muted); }
   .shaft-row.head span:first-child { grid-column: 1 / 2; }
   .shaft-num { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--s-accent); color: var(--s-accent-ink); font-size: 10px; font-weight: 800; }
-  #shaft-panel input[type=text] { width: 100%; min-width: 0; height: 30px; padding: 0 7px; border-radius: 7px; border: 1px solid var(--s-line); background: var(--s-bg); color: var(--s-ink); font: 600 12.5px ui-monospace, 'DM Mono', Consolas, monospace; outline: none; user-select: text; -webkit-user-select: text; transition: border-color .2s ease, box-shadow .2s ease; }
+  #shaft-panel input[type=text] { width: 100%; min-width: 0; height: 30px; padding: 0 7px; border-radius: 7px; border: 1px solid var(--s-line); background: var(--s-bg); color: var(--s-ink); font: 600 12.5px 'Inter', system-ui, sans-serif; outline: none; user-select: text; -webkit-user-select: text; transition: border-color .2s ease, box-shadow .2s ease; }
   #shaft-panel input[type=text]:focus { border-color: var(--s-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-accent) 22%, transparent); }
   #shaft-panel input.bad { border-color: #f04a45; }
   .shaft-x { width: 22px; height: 22px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--s-muted); font-size: 14px; cursor: pointer; }
   .shaft-x:hover { color: #fff; background: rgba(255,255,255,.08); }
   .shaft-x:disabled { opacity: .3; cursor: default; }
-  .shaft-pts { display: block; padding: 8px 10px; border-radius: 9px; background: var(--s-raise); border: 1px solid var(--s-line); font: 500 11px/1.5 ui-monospace, 'DM Mono', Consolas, monospace; color: #9ec0f7; white-space: pre; overflow-x: auto; }
+  .shaft-pts { display: block; padding: 8px 10px; border-radius: 9px; background: var(--s-raise); border: 1px solid var(--s-line); font: 500 11px/1.5 'Inter', system-ui, sans-serif; color: #9ec0f7; white-space: pre; overflow-x: auto; }
   .shaft-pts b { color: var(--s-muted); font-weight: 600; }
   .shaft-msg { min-height: 0; font-size: 11.5px; line-height: 1.4; color: #f3a6a3; }
   .shaft-msg:empty { display: none; }
@@ -248,7 +248,7 @@
   #wz-svg .sh-badge { fill: #5b93ea; }
   #wz-svg .sh-bnum { fill: #0b1320; font-weight: 800; font-size: 8px; text-anchor: middle; }
   #wz-svg .sh-z { text-anchor: middle; fill: #aab3c0; }
-  #wz-modal .shaft-pts { display: block; padding: 8px 10px; border-radius: 9px; background: #1b1d20; border: 1px solid #222428; font: 500 11px/1.5 ui-monospace, 'DM Mono', Consolas, monospace; color: #9ec0f7; white-space: pre; overflow-x: auto; }
+  #wz-modal .shaft-pts { display: block; padding: 8px 10px; border-radius: 9px; background: #1b1d20; border: 1px solid #222428; font: 500 11px/1.5 'Inter', system-ui, sans-serif; color: #9ec0f7; white-space: pre; overflow-x: auto; }
   #wz-modal .shaft-pts b { color: #8a8f97; font-weight: 600; }
   .wz-form { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
   .wz-h { margin: 4px 0 0; font-size: 16px; font-weight: 600; }
@@ -256,7 +256,7 @@
   .wz-note { margin: 0; font-size: 12.5px; color: #8a8f97; }
   .wz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
   .wz-form label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8a8f97; }
-  .wz-form input[type=text] { height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid #222428; background: #0d0e10; color: #ececee; font: 600 15px ui-monospace, 'DM Mono', Consolas, monospace; outline: none; user-select: text; -webkit-user-select: text; text-transform: none; letter-spacing: normal; transition: border-color .2s ease, box-shadow .2s ease; }
+  .wz-form input[type=text] { height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid #222428; background: #0d0e10; color: #ececee; font: 600 15px 'Inter', system-ui, sans-serif; outline: none; user-select: text; -webkit-user-select: text; text-transform: none; letter-spacing: normal; transition: border-color .2s ease, box-shadow .2s ease; }
   .wz-form input[type=text]:focus { border-color: #5b93ea; box-shadow: 0 0 0 3px rgba(91,147,234,.22); }
   .wz-form input.bad { border-color: #f04a45; }
   .wz-corner { margin: 0; padding: 10px 12px 12px; border: 1px solid #222428; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
@@ -268,7 +268,7 @@
   .wz-seg button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, rgba(91,147,234,.2), rgba(91,147,234,.08)); border-color: rgba(91,147,234,.42); }
   .wz-count { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8a8f97; }
   .wz-count div { display: flex; align-items: center; gap: 10px; height: 38px; }
-  .wz-count b { min-width: 22px; text-align: center; font: 700 16px ui-monospace, 'DM Mono', Consolas, monospace; color: #ececee; }
+  .wz-count b { min-width: 22px; text-align: center; font: 700 16px 'Inter', system-ui, sans-serif; color: #ececee; }
   .wz-count button { width: 34px; height: 34px; padding: 0; border-radius: 9px; border: 1px solid #3d4147; background: transparent; color: #cfd3d9; font-size: 18px; line-height: 1; cursor: pointer; text-transform: none; font-style: normal; }
   .wz-count button:hover { color: #fff; border-color: #8a8f97; background: rgba(255,255,255,.06); }
   .wz-count button:disabled { opacity: .35; cursor: default; }
@@ -294,11 +294,11 @@
   .cs-head button:hover { color: #fff; border-color: #8a8f97; background: rgba(255,255,255,.06); }
   .cs-intro { margin: 0; padding: 0 20px 10px; font-size: 12.5px; line-height: 1.5; color: #8a8f97; }
   .cs-intro b, .cs-intro code { color: #ececee; font-weight: 600; }
-  .cs-intro code { font: 600 12px ui-monospace, 'DM Mono', Consolas, monospace; color: #9ec0f7; }
+  .cs-intro code { font: 600 12px 'Inter', system-ui, sans-serif; color: #9ec0f7; }
   .cs-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 8px; display: flex; flex-direction: column; gap: 14px; }
   .cs-form { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: #0d0e10; border: 1px solid #222428; }
   .cs-form label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8a8f97; }
-  .cs-form input[type=text], .cs-form textarea { padding: 9px 11px; border-radius: 9px; border: 1px solid #222428; background: #16181b; color: #ececee; font: 500 13.5px ui-monospace, 'DM Mono', Consolas, monospace; outline: none; text-transform: none; letter-spacing: normal; user-select: text; -webkit-user-select: text; transition: border-color .2s ease, box-shadow .2s ease; resize: vertical; }
+  .cs-form input[type=text], .cs-form textarea { padding: 9px 11px; border-radius: 9px; border: 1px solid #222428; background: #16181b; color: #ececee; font: 500 13.5px 'Inter', system-ui, sans-serif; outline: none; text-transform: none; letter-spacing: normal; user-select: text; -webkit-user-select: text; transition: border-color .2s ease, box-shadow .2s ease; resize: vertical; }
   .cs-form input[type=text] { height: 38px; padding: 0 11px; }
   .cs-form textarea { min-height: 70px; line-height: 1.5; }
   .cs-form input:focus, .cs-form textarea:focus { border-color: #5b93ea; box-shadow: 0 0 0 3px rgba(91,147,234,.22); }
@@ -321,9 +321,9 @@
   .cs-list h4 { margin: 4px 0 2px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8a8f97; }
   .cs-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #1b1d20; border: 1px solid #222428; }
   .cs-item.edit { border-color: #5b93ea; }
-  .cs-phrase { font: 600 13px ui-monospace, 'DM Mono', Consolas, monospace; color: #9ec0f7; word-break: break-word; }
+  .cs-phrase { font: 600 13px 'Inter', system-ui, sans-serif; color: #9ec0f7; word-break: break-word; }
   .cs-phrase small { margin-left: 8px; padding: 1px 7px; border-radius: 999px; border: 1px solid #3d4147; color: #8a8f97; font: 700 9.5px 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-  .cs-out { grid-column: 1 / 2; margin: 0; font: 500 12px/1.5 ui-monospace, 'DM Mono', Consolas, monospace; color: #cfd3d9; white-space: pre-wrap; word-break: break-word; }
+  .cs-out { grid-column: 1 / 2; margin: 0; font: 500 12px/1.5 'Inter', system-ui, sans-serif; color: #cfd3d9; white-space: pre-wrap; word-break: break-word; }
   .cs-act { grid-column: 2 / 3; grid-row: 1 / 3; display: flex; gap: 4px; align-items: flex-start; }
   .cs-act button { height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #3d4147; background: transparent; color: #cfd3d9; font: 600 12px 'Inter', system-ui, sans-serif; text-transform: none; font-style: normal; letter-spacing: normal; cursor: pointer; }
   .cs-act button:hover { color: #fff; border-color: #8a8f97; background: rgba(255,255,255,.06); }
@@ -355,7 +355,7 @@
   .gd-card h4 { margin: 0 26px 6px 0; font-size: 15px; font-weight: 600; }
   .gd-card p { margin: 0 0 6px; color: #8a8f97; }
   .gd-card p b { color: #ececee; font-weight: 600; }
-  .gd-card code { font: 600 12px ui-monospace, 'DM Mono', Consolas, monospace; color: #9ec0f7; }
+  .gd-card code { font: 600 12px 'Inter', system-ui, sans-serif; color: #9ec0f7; }
   .gd-card .gd-x { position: absolute; right: 10px; top: 10px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid #3d4147; background: transparent; color: #8a8f97; font-size: 15px; line-height: 1; cursor: pointer; }
   .gd-card .gd-x:hover { color: #fff; border-color: #8a8f97; background: rgba(255,255,255,.06); }
   .gd-card button { text-transform: none; font-style: normal; letter-spacing: normal; }
@@ -396,7 +396,7 @@
   .fix-col { min-width: 0; border-radius: 10px; border: 1px solid #222428; background: #0d0e10; overflow: hidden; }
   .fix-col .fix-tag { display: block; padding: 6px 12px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid #222428; }
   .fix-col.before .fix-tag { color: #f3a6a3; } .fix-col.after .fix-tag { color: #8fe0b0; }
-  .fix-lines { padding: 6px 0; font: 500 12px/1.75 ui-monospace, 'DM Mono', Consolas, monospace; overflow-x: auto; }
+  .fix-lines { padding: 6px 0; font: 500 12px/1.75 'Inter', system-ui, sans-serif; overflow-x: auto; }
   .fix-line { display: flex; gap: 10px; padding: 0 12px; white-space: pre; }
   .fix-line i { flex: none; width: 30px; text-align: right; font-style: normal; color: #5a5f67; user-select: none; }
   .fix-line.chg { background: rgba(240,74,69,.14); } .after .fix-line.chg { background: rgba(95,207,138,.14); }
@@ -466,6 +466,7 @@
 @media (max-width:640px){.foot{padding:8px 10px}}
 body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:auto}
 </style>
+<style id="tipCss">[data-tip]{position:relative}[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);left:0;width:max-content;max-width:200px;white-space:normal;text-align:left;font:500 11.5px/1.4 'Inter',sans-serif;letter-spacing:0;text-transform:none;font-style:normal;color:#ececee;background:#16181b;border:1px solid #2c2f34;border-radius:8px;padding:6px 9px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;z-index:999}@media (hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible;transform:none;transition-delay:.35s}}</style>
 </head>
 <body>
 <header class="site-head" role="banner"><a href="https://kevmcg1.github.io/portfolio" target="_top" aria-label="Back to the portfolio at kevmcg1.github.io">KEVMCG1.GITHUB.IO</a></header>
@@ -486,7 +487,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       <div class="side-group" id="shaft-panel">
         <div class="side-label">Step shaft</div>
         <svg id="shaft-svg" viewBox="0 0 196 132" role="img" aria-label="Side view of the stepped shaft with its steps numbered"></svg>
-        <button class="chip" type="button" id="shaft-wizard" title="Step by step: diameter, length, chamfers and radii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L17 7M14 4l1-2 1 2 2 1-2 1-1 2-1-2-2-1zM19 11l.7-1.3.6 1.3 1.3.7-1.3.6-.7 1.4-.6-1.4-1.4-.6z"/></svg>Step wizard</button>
+        <button class="chip" type="button" id="shaft-wizard" data-tip="Step by step: diameter, length, chamfers and radii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L17 7M14 4l1-2 1 2 2 1-2 1-1 2-1-2-2-1zM19 11l.7-1.3.6 1.3 1.3.7-1.3.6-.7 1.4-.6-1.4-1.4-.6z"/></svg>Step wizard</button>
         <div class="shaft-units" role="group" aria-label="Units">
           <button type="button" id="shaft-in" aria-pressed="true">Inch</button>
           <button type="button" id="shaft-mm" aria-pressed="false">Metric</button>
@@ -501,13 +502,13 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       <div class="side-group">
         <div class="side-label">Tools</div>
         <button class="chip" id="cheat-sheet-btn" aria-controls="cheat-sheet-modal" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Cheat Sheet</button>
-        <button class="chip" type="button" id="my-shortcuts-btn" title="Make your own phrases that write a line of G-code or any text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>My shortcuts</button>
+        <button class="chip" type="button" id="my-shortcuts-btn" data-tip="Make your own phrases that write a line of G-code or any text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>My shortcuts</button>
       </div>
       <div class="side-group">
         <div class="side-label">Undo and redo</div>
         <div class="hist-row">
-          <button class="chip" type="button" id="undo-btn" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
-          <button class="chip" type="button" id="redo-btn" title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
+          <button class="chip" type="button" id="undo-btn" data-tip="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+          <button class="chip" type="button" id="redo-btn" data-tip="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
         </div>
       </div>
       <div class="side-group">
@@ -517,7 +518,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       <div class="adv" id="adv">
         <button type="button" class="adv-h" id="adv-h" aria-expanded="false" aria-controls="adv-b"><span>More options</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="adv-b" id="adv-b"><div class="adv-i">
-        <label id="multiaxis-wrap" title="Turn on A / B / C axis words and the 5-axis phrases (mill only)"><input type="checkbox" id="multiaxis-chk"> Multiaxis</label>
+        <label id="multiaxis-wrap" data-tip="Turn on A / B / C axis words and the 5-axis phrases (mill only)"><input type="checkbox" id="multiaxis-chk"> Multiaxis</label>
           <div class="side-group">
             <div class="side-label">Semicolons</div>
         <button class="chip" id="auto-semicolon-btn">Auto ; OFF</button>
@@ -554,13 +555,13 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       <div class="cheat-sheet-panel">
         <div class="cheat-sheet-header">
           <span class="cheat-title"><i aria-hidden="true">[</i> CHEAT SHEET <i aria-hidden="true">]</i></span>
-          <button id="close-cheat-sheet" type="button" aria-label="Hide the cheat sheet" title="Hide">&times;</button>
+          <button id="close-cheat-sheet" type="button" aria-label="Hide the cheat sheet">&times;</button>
         </div>
         <div class="cheat-search-wrap">
           <div class="cheat-field">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
             <input type="search" id="cheat-search" placeholder="Search: type a code or what it does" aria-label="Search the cheat sheet" autocomplete="off" spellcheck="false">
-            <button id="cheat-clear" type="button" aria-label="Clear the search" title="Clear">&times;</button>
+            <button id="cheat-clear" type="button" aria-label="Clear the search">&times;</button>
           </div>
         </div>
         <div id="cheat-cats" role="group" aria-label="Filter by type"></div>
@@ -576,7 +577,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
   <div class="gd-ring" id="gd-ring"></div>
   <svg class="gd-svg" aria-hidden="true"><path id="gd-arrow" d=""/><polygon id="gd-head" points=""/></svg>
   <div class="gd-card" id="gd-card" role="dialog" aria-modal="true" aria-labelledby="gd-title">
-    <button type="button" class="gd-x" id="gd-x" aria-label="Exit the tour" title="Exit (Esc)">&times;</button>
+    <button type="button" class="gd-x" id="gd-x" aria-label="Exit the tour">&times;</button>
     <h4 id="gd-title"></h4>
     <div id="gd-text"></div>
     <button type="button" class="gd-nav gd-replay" id="gd-replay" hidden>&#8635; Watch again</button>
@@ -592,7 +593,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
 </div>
 <div id="wz-modal" hidden>
   <div class="wz-card" role="dialog" aria-modal="true" aria-labelledby="wz-title">
-    <div class="wz-head"><h3 id="wz-title"><i aria-hidden="true">[</i> STEP SHAFT WIZARD <i aria-hidden="true">]</i></h3><button type="button" id="wz-x" aria-label="Close the wizard" title="Close (Esc)">&times;</button></div>
+    <div class="wz-head"><h3 id="wz-title"><i aria-hidden="true">[</i> STEP SHAFT WIZARD <i aria-hidden="true">]</i></h3><button type="button" id="wz-x" aria-label="Close the wizard">&times;</button></div>
     <div id="wz-dots"></div>
     <div class="wz-main">
       <div class="wz-pic"><svg id="wz-svg" viewBox="0 0 196 132" role="img" aria-label="Side view of the shaft"></svg><div class="shaft-pts" id="wz-pts"></div></div>
@@ -604,7 +605,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
 </div>
 <div id="cs-modal" hidden>
   <div class="cs-card" role="dialog" aria-modal="true" aria-labelledby="cs-title">
-    <div class="cs-head"><h3 id="cs-title"><i aria-hidden="true">[</i> MY SHORTCUTS <i aria-hidden="true">]</i></h3><button type="button" id="cs-x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="cs-head"><h3 id="cs-title"><i aria-hidden="true">[</i> MY SHORTCUTS <i aria-hidden="true">]</i></h3><button type="button" id="cs-x" aria-label="Close">&times;</button></div>
     <p class="cs-intro">Make up a phrase, say what it should write, and from then on typing the phrase and pressing <b>Enter</b> gives you exactly that: a G-code line, several lines, or any text. For example <code>my safe start</code> can write <code>G00 G18 G20 G40 G80 G99</code>.</p>
     <div class="cs-body">
       <div class="cs-form">
@@ -1402,8 +1403,8 @@ const CATLABEL = { 'Natural Language': 'Plain words', 'Shortcut': 'Shortcuts', '
         const inputDisplay = r.raw || r.input;
         html += `<div class="debug-row ${rowClass}">
           <span class="debug-check">${checkLabel}</span>
-          <span class="debug-input" title="${inputDisplay}">${inputDisplay}</span>
-          <span class="debug-output" title="${outText}">${outText}</span>
+          <span class="debug-input">${inputDisplay}</span>
+          <span class="debug-output">${outText}</span>
         </div>`;
       }
     }
@@ -1749,7 +1750,7 @@ G42 turn to X1.2 Z-1. at .005`
         rows += `<div class="shaft-row" data-i="${i}"><span class="shaft-num">${i + 1}</span>
           <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-f="d" aria-label="Step ${i + 1} diameter" value="${r.d}">
           <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-f="l" aria-label="Step ${i + 1} length" value="${r.l}">
-          <button type="button" class="shaft-x" data-del="${i}" aria-label="Remove step ${i + 1}" title="Remove step" ${shaft.steps.length <= 1 ? 'disabled' : ''}>&times;</button></div>`;
+          <button type="button" class="shaft-x" data-del="${i}" aria-label="Remove step ${i + 1}" data-tip="Remove step" ${shaft.steps.length <= 1 ? 'disabled' : ''}>&times;</button></div>`;
       });
       shaftStepsEl.innerHTML = rows;
     } else {
@@ -2739,7 +2740,7 @@ button,select,input,label,a,summary,[role=button],[role=tab],[role=radio],.chip{
 .cc.quick:not(.open){border-color:color-mix(in srgb,var(--s-gold) 35%,transparent)}
 .cc-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font-family:'Inter',sans-serif}
 .is-code .cc-head{flex-wrap:wrap;gap:4px 10px}
-.cc-code{font:700 22px/1 'Bebas Neue','Inter',sans-serif;letter-spacing:.05em;color:#9ec0f7;min-width:2.6em}
+.cc-code{font:800 17px/1.2 'Inter',sans-serif;letter-spacing:.01em;color:#9ec0f7;min-width:2.6em}
 .cc-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 90px}
 .cc-title{font-size:14px;font-weight:600;line-height:1.3;color:#eceef1;overflow-wrap:anywhere}
 .cc-mean{font-size:12.5px;line-height:1.35;color:#8d939c;overflow-wrap:anywhere}
@@ -2756,7 +2757,7 @@ button,select,input,label,a,summary,[role=button],[role=tab],[role=radio],.chip{
 .cc.open .cc-in{opacity:1;padding:0 12px 12px}
 .cc-in p{font-size:13px;line-height:1.5;color:#b6bbc3;margin:0 0 10px}
 .cc-in p b{color:#fff;font-weight:600}
-.cc-in code{font:600 12.5px ui-monospace,'DM Mono',Consolas,monospace;color:#9ec0f7;overflow-wrap:anywhere}
+.cc-in code{font:600 12.5px 'Inter',sans-serif;color:#9ec0f7;overflow-wrap:anywhere}
 .cc-act{display:flex;flex-wrap:wrap;gap:8px}
 .cc-btn{min-height:40px;padding:0 14px;border:1px solid #5b93ea;border-radius:9px;background:transparent;color:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer;transition:background-color .22s ease,border-color .22s ease,transform .2s ease}
 .cc-btn:hover{background:rgba(91,147,234,.16)}
