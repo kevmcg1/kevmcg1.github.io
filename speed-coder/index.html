@@ -1141,9 +1141,9 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
     { category: 'Coolant', input: 'through spindle coolant', expect: 'M88' },
     { category: 'Coolant', input: 'tsc off', expect: 'M89' },
 
-    { category: 'Air / Conveyor', input: 'air on', expect: 'M12' },
-    { category: 'Air / Conveyor', input: 'air blast on', expect: 'M12' },
-    { category: 'Air / Conveyor', input: 'air off', expect: 'M13' },
+    { category: 'Air / Conveyor', input: 'air on', expect: 'M73' },
+    { category: 'Air / Conveyor', input: 'air blast on', expect: 'M73' },
+    { category: 'Air / Conveyor', input: 'air off', expect: 'M74' },
     { category: 'Air / Conveyor', input: 'conveyor on', expect: 'M31' },
     { category: 'Air / Conveyor', input: 'chip conveyor on', expect: 'M31' },
     { category: 'Air / Conveyor', input: 'conveyor off', expect: 'M33' },
@@ -1165,7 +1165,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
     { category: 'Dwell', input: 'pause 1.5 sec', expect: 'G04 P1.5' },
 
     { category: 'CSS', input: 'CSS 800 sfm', expect: 'G96 S800 M03' },
-    { category: 'CSS', input: 'CSS 800 sfm max 6000 rpm', expect: 'G96 S800 M03\nG50 S6000' },
+    { category: 'CSS', input: 'CSS 800 sfm max 6000 rpm', expect: 'G50 S6000\nG96 S800 M03' },
     { category: 'CSS', input: 'constant surface speed 500', expect: 'G96 S500 M03' },
     { category: 'CSS', input: 'css off', expect: 'G97' },
     { category: 'CSS', input: 'css off 4000', expect: 'G97 S4000 M03' },
@@ -1203,8 +1203,8 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
     { category: 'Program Flow', input: 'op stop', expect: 'M01' },
     { category: 'Program Flow', input: 'program stop', expect: 'M00' },
     { category: 'Program Flow', input: 'call subroutine O1234', expect: 'M98 P1234' },
-    { category: 'Program Flow', input: 'rigid tap mode 500', expect: 'M29 S500' },
-    { category: 'Program Flow', input: 'scale factor 2.0', expect: 'G51 X2.0 Y2.0 Z2.0' },
+    { category: 'Program Flow', input: 'rigid tap mode 500', expect: 'S500 M03' },
+    { category: 'Program Flow', input: 'scale factor 2.0', expect: 'G51 X0. Y0. P2.' },
     { category: 'Program Flow', input: 'cancel scale', expect: 'G50' },
 
     { category: 'Plane Select / Feed', input: 'XY plane', expect: 'G17' },
@@ -1439,6 +1439,7 @@ G42 turn to X1.2 Z-1. at .005`
   // The documented examples the Debug panel and the dev tool check, for the machine that is on.
   const DOC_MILL = _LEGACY_DEBUG_START.filter(c => c.category !== 'CSS' && !['max spindle speed 5000', 'spindle clamp 6000', 'css block', 'css off block'].includes(c.input));
   const DOC_LATHE = _LEGACY_DEBUG_START.filter(c => ['Spindle', 'Coolant', 'Air / Conveyor', 'Dwell', 'CSS'].includes(c.category) && !/orient/i.test(c.input) || ['work offset 1', 'use work offset G55', 'absolute mode', 'incremental mode', 'use absolute', 'set units to inches', 'metric', 'end program', 'optional stop', 'op stop', 'program stop', 'call subroutine O1234', 'XZ plane', 'cancel cycle', 'cancel canned cycle', 'sub block', 'spindle start block', 'css block', 'css off block'].includes(c.input))
+    .map(c => (c.category === 'Air / Conveyor' ? Object.assign({}, c, { expect: ({ M73: 'M12', M74: 'M13' })[c.expect] || c.expect }) : c))
     .concat([
       { category: 'Safety / Init', input: 'safety line', expect: 'G00 G18 G40 G80 G99' },
       { category: 'Safety / Init', input: 'safety line inch', expect: 'G00 G18 G20 G40 G80 G99' },
@@ -1684,7 +1685,7 @@ G42 turn to X1.2 Z-1. at .005`
     const L = [];
     L.push('%', 'O0001 (STEP SHAFT)', '(DATE: ' + new Date().toLocaleDateString() + ')', '(STOCK DIA ' + f(P.stock) + ' - ' + (m ? 'MM' : 'INCH') + ')', '(MACHINE: ST-20)', '');
     L.push('(SETUP)', m ? 'G00 G18 G21 G40 G80 G99' : 'G00 G18 G20 G40 G80 G99', 'G28 U0.', 'G28 W0.', '');
-    L.push('(OP 1 - FACE AND ROUGH TURN)', 'T0101', 'G54', 'G96 S' + css + ' M03', 'G50 S' + cssMax, 'M08');
+    L.push('(OP 1 - FACE AND ROUGH TURN)', 'T0101', 'G54', 'G50 S' + cssMax, 'G96 S' + css + ' M03', 'M08');
     L.push('G00 X' + f(xs) + ' Z' + f(app), 'G01 Z0. F' + f(feedFace), 'G01 X' + f(over) + ' F' + f(feedFace), 'G00 Z' + f(app), 'G00 X' + f(xs));
     L.push('G71 U' + f(doc) + ' R' + f(ret), 'G71 P100 Q200 U' + f(allowU) + ' W' + f(allowW) + ' F' + f(feedR));
     // the profile: N100 is the approach (X only), then every move toward the chuck; the first cut carries the finishing feed
@@ -1700,7 +1701,7 @@ G42 turn to X1.2 Z-1. at .005`
       modal = 'G01'; px = o.x; pz = o.z;
     });
     L.push('N200 X' + f(xs), '');
-    L.push('(OP 2 - FINISH)', 'T0202', 'G96 S' + fin + ' M03', 'G50 S' + finMax);
+    L.push('(OP 2 - FINISH)', 'T0202', 'G50 S' + finMax, 'G96 S' + fin + ' M03');
     L.push('G00 X' + f(xs) + ' Z' + f(app), 'G70 P100 Q200 F' + f(feedF), '');
     L.push('M05', 'M09', 'G28 U0.', 'G28 W0.', 'M30', '%');
     return L.join('\n');
@@ -2429,7 +2430,7 @@ G42 turn to X1.2 Z-1. at .005`
    (devtest-speedprogrammer.js) are loaded on first use. Open the page with ?dev=quick | standard | thorough | problems | stress | endless to start a run by itself. */
 (() => {
   let loading = false;
-  const FILES = ['devtest-speedprogrammer.js?v=3', '../web_apps/devtest.js?v=1'];
+  const FILES = ['devtest-speedprogrammer.js?v=4', '../web_apps/devtest.js?v=1'];
   const load = (done) => {
     if (loading) return; loading = true; let i = 0;
     const next = () => {
