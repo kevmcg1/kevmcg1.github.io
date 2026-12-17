@@ -471,8 +471,10 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
 <header class="site-head" role="banner"><a href="https://kevmcg1.github.io/portfolio" target="_top" aria-label="Back to the portfolio at kevmcg1.github.io">KEVMCG1.GITHUB.IO</a></header>
 <div id="app">
   <div id="workspace">
+    <div id="mbar"><button type="button" id="mb-menu" aria-label="Open the menu" aria-controls="left-sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="brand" aria-label="Speed Coder"><i aria-hidden="true">[</i> SPEED CODER <i aria-hidden="true">]</i></div><button type="button" id="mb-cheat" aria-label="Open the cheat sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Codes</span></button></div>
+    <div id="sb-backdrop" aria-hidden="true"></div>
     <aside id="left-sidebar" aria-label="Controls">
-      <div class="brand" aria-label="Speed Coder"><i aria-hidden="true">[</i> SPEED CODER <i aria-hidden="true">]</i></div>
+      <div class="sb-top"><div class="brand" aria-label="Speed Coder"><i aria-hidden="true">[</i> SPEED CODER <i aria-hidden="true">]</i></div><button type="button" id="sb-close" class="sb-x" aria-label="Close the menu">&times;</button></div>
       <button type="button" class="guide-btn" id="guideBtn" aria-label="How do I use it? A guided tour of Speed Coder"><span class="gd-q" aria-hidden="true">?</span><span>How do I use it?</span></button>
       <div class="side-group">
         <div class="side-label">Machine</div>
@@ -480,7 +482,6 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
           <button type="button" id="machine-mill" role="radio" aria-checked="true" data-machine="mill">Mill</button>
           <button type="button" id="machine-lathe" role="radio" aria-checked="false" data-machine="lathe">Lathe</button>
         </div>
-        <label id="multiaxis-wrap" title="Turn on A / B / C axis words and the 5-axis phrases (mill only)"><input type="checkbox" id="multiaxis-chk"> Multiaxis</label>
       </div>
       <div class="side-group" id="shaft-panel">
         <div class="side-label">Step shaft</div>
@@ -498,27 +499,36 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
         <button class="chip primary" type="button" id="shaft-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Auto program</button>
       </div>
       <div class="side-group">
-        <div class="side-label">Units</div>
-        <span id="units-badge">UNITS ?</span>
+        <div class="side-label">Tools</div>
+        <button class="chip" id="cheat-sheet-btn" aria-controls="cheat-sheet-modal" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Cheat Sheet</button>
+        <button class="chip" type="button" id="my-shortcuts-btn" title="Make your own phrases that write a line of G-code or any text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>My shortcuts</button>
       </div>
       <div class="side-group">
-        <div class="side-label">History</div>
+        <div class="side-label">Undo and redo</div>
         <div class="hist-row">
           <button class="chip" type="button" id="undo-btn" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
           <button class="chip" type="button" id="redo-btn" title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
         </div>
       </div>
       <div class="side-group">
-        <div class="side-label">Semicolons</div>
+        <div class="side-label">Units in your program</div>
+        <span id="units-badge">UNITS ?</span>
+      </div>
+      <div class="adv" id="adv">
+        <button type="button" class="adv-h" id="adv-h" aria-expanded="false" aria-controls="adv-b"><span>More options</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="adv-b" id="adv-b"><div class="adv-i">
+        <label id="multiaxis-wrap" title="Turn on A / B / C axis words and the 5-axis phrases (mill only)"><input type="checkbox" id="multiaxis-chk"> Multiaxis</label>
+          <div class="side-group">
+            <div class="side-label">Semicolons</div>
         <button class="chip" id="auto-semicolon-btn">Auto ; OFF</button>
         <button class="chip" id="add-semicolons-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add ;</button>
         <button class="chip" id="remove-semicolons-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Remove ;</button>
-      </div>
-      <div class="side-group">
-        <div class="side-label">Tools</div>
-        <button class="chip" id="cheat-sheet-btn" aria-controls="cheat-sheet-modal" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Cheat Sheet</button>
-        <button class="chip" type="button" id="my-shortcuts-btn" title="Make your own phrases that write a line of G-code or any text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>My shortcuts</button>
+          </div>
+          <div class="side-group">
+            <div class="side-label">Find problems</div>
         <button class="chip" id="debug-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h6v6a3 3 0 0 1-6 0zM9 7a3 3 0 0 1 6 0M5 12h4M15 12h4M6 6l3 3M18 6l-3 3M6 19l3-3M18 19l-3-3"/></svg>Debug</button>
+          </div>
+        </div></div>
       </div>
       <div class="hint-row">Type anything and press Enter to convert to G-code</div>
       <span id="status-pill">Converted</span>
@@ -530,6 +540,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       <button type="button" id="lint-go">Go to line</button>
       <button type="button" id="lint-fix">Show fix</button>
     </div>
+    <div id="nl-note" role="status" aria-live="polite"><div class="nl-in"><span id="nl-note-t"></span><button type="button" id="nl-note-go"></button><button type="button" id="nl-note-x" aria-label="Dismiss">&times;</button></div></div>
     <div id="editor-wrap">
       <div id="line-numbers"><div></div></div>
       <div id="editor-inner">
@@ -548,7 +559,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
         <div class="cheat-search-wrap">
           <div class="cheat-field">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-            <input type="search" id="cheat-search" placeholder="Search codes and translations" aria-label="Search the cheat sheet" autocomplete="off" spellcheck="false">
+            <input type="search" id="cheat-search" placeholder="Search: type a code or what it does" aria-label="Search the cheat sheet" autocomplete="off" spellcheck="false">
             <button id="cheat-clear" type="button" aria-label="Clear the search" title="Clear">&times;</button>
           </div>
         </div>
@@ -1000,11 +1011,45 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       editor.value = v2.slice(0, newPos) + '\n' + v2.slice(newPos);
       editor.setSelectionRange(newPos+1, newPos+1);
       if (newLine !== currentLine) showStatus('Converted');
+      else explainNoMatch(currentLine, lineStart);
       updateLineNumbers();
       return;
     }
   });
 
+  /* when a typed phrase is not turned into G-code, say why and offer the fix */
+  const nlNote = document.getElementById('nl-note'), nlT = document.getElementById('nl-note-t'), nlGo = document.getElementById('nl-note-go'), nlX = document.getElementById('nl-note-x');
+  let nlTimer = 0, nlAct = null;
+  function nlShow(text, label, act) {
+    nlT.textContent = text; nlGo.hidden = !label; nlGo.textContent = label || ''; nlAct = act || null;
+    nlNote.classList.add('on'); clearTimeout(nlTimer); nlTimer = setTimeout(nlHide, 12000);
+  }
+  function nlHide() { nlNote.classList.remove('on'); clearTimeout(nlTimer); }
+  nlX.addEventListener('click', nlHide);
+  nlGo.addEventListener('click', () => { if (nlAct) nlAct(); nlHide(); });
+  editor.addEventListener('input', () => { if (nlNote.classList.contains('on')) nlHide(); });
+  function explainNoMatch(line, ls) {
+    const t = line.trim();
+    if (!t || /^[(%]/.test(t) || !/[a-z]{3,}/i.test(t)) return;
+    const cur = GcodeConverter.getMachine(), other = cur.type === 'mill' ? 'lathe' : 'mill';
+    let r = null;
+    GcodeConverter.setMachine(other, false);
+    try { r = GcodeConverter.tryConvertLine(t, {}); } finally { GcodeConverter.setMachine(cur.type, cur.multi); }
+    if (r) {
+      const Other = other === 'lathe' ? 'Lathe' : 'Mill', Cur = cur.type === 'lathe' ? 'lathe' : 'mill';
+      nlShow('"' + t + '" is a ' + other + ' phrase, and you are set to ' + Cur + '. Switch to ' + Other + ' and I will convert it.', 'Switch to ' + Other, () => {
+        applyMachine(other, false);
+        const v = editor.value;
+        if (v.slice(ls, ls + line.length) === line) {
+          const out = applySemicolonsToConvertedString(GcodeConverter.tryConvertLine(t, {}) || t);
+          editor.value = v.slice(0, ls) + out + v.slice(ls + line.length);
+          updateLineNumbers(); updateUnitsBadge(); showStatus('Converted');
+        }
+      });
+    } else {
+      nlShow('I could not turn "' + t + '" into G-code, so I left it as you typed it. Try a shorter phrase (like "spindle on 5000"), or open the Cheat Sheet to see what works.', 'Open cheat sheet', () => { if (!cheatSheetModal.classList.contains('visible')) setCheatSheet(true); cheatSearch.focus(); });
+    }
+  }
   editor.addEventListener('keyup', e => {
     if (!['ArrowDown','ArrowUp','Enter','Tab','Escape'].includes(e.key)) hideAutocomplete();
     updateLineNumbers();
@@ -1032,8 +1077,9 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
     const counts = new Map();
     for (const item of items) counts.set(item.category, (counts.get(item.category) || 0) + 1);
     if (cheatCat && !counts.has(cheatCat)) cheatCat = '';
-    let chips = `<button type="button" data-cat="" aria-pressed="${cheatCat === ''}">All<b>${items.length}</b></button>`;
-    for (const [cat, n] of counts) chips += `<button type="button" data-cat="${escapeHtml(cat)}" aria-pressed="${cheatCat === cat}">${escapeHtml(cat)}<b>${n}</b></button>`;
+const CATLABEL = { 'Natural Language': 'Plain words', 'Shortcut': 'Shortcuts', 'G-Code': 'G-codes', 'M-Code': 'M-codes' }; const catName = (c) => CATLABEL[c] || c;
+    let chips = `<button type="button" data-cat="" aria-pressed="${cheatCat === ''}">Everything<b>${items.length}</b></button>`;
+    for (const [cat, n] of counts) chips += `<button type="button" data-cat="${escapeHtml(cat)}" aria-pressed="${cheatCat === cat}">${escapeHtml(catName(cat))}<b>${n}</b></button>`;
     cheatCats.innerHTML = chips;
     let html = '';
     let lastCategory = '';
@@ -1045,7 +1091,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
         if (!terms.every(t => hay.includes(t))) continue;
       }
       if (item.category !== lastCategory) {
-        html += `<div class="cheat-category">${escapeHtml(item.category)}</div>`;
+        html += `<div class="cheat-category">${escapeHtml(catName(item.category))}</div>`;
         lastCategory = item.category;
       }
       const quickClass = item.isQuickSetup ? 'quick-setup' : '';
@@ -2531,6 +2577,106 @@ b.addEventListener('click',function(){n.hidden=true;});b.focus();})();
   function snap(){ var o={}; if(!box)return o; box.querySelectorAll('.shaft-row,[data-i]').forEach(function(r,i){ r.querySelectorAll('input[data-f]').forEach(function(inp){ o[i+inp.dataset.f]=inp.value; }); }); return o; }
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.shaft-units button')){ prev=snap(); flag=Date.now(); } },true);
   if(box&&!reduce){ new MutationObserver(function(){ if(Date.now()-flag>900)return; var rows=box.querySelectorAll('.shaft-row,[data-i]'); rows.forEach(function(r,i){ r.querySelectorAll('input[data-f]').forEach(function(inp){ var from=parseFloat(prev[i+inp.dataset.f]),to=parseFloat(inp.value); if(isNaN(from)||isNaN(to)||from===to)return; var str=inp.value,dec=(str.split('.')[1]||'').length,t0=performance.now(),D=520; inp.value=from.toFixed(dec); (function f(t){ var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3); inp.value=k>=1?str:(from+(to-from)*e).toFixed(dec); if(k<1)requestAnimationFrame(f); })(t0); }); }); }).observe(box,{childList:true}); }
+})();
+</script>
+<style>
+/* ===== SIDEBARS REDESIGN ===== */
+#mbar,#sb-backdrop,.sb-x{display:none}
+#left-sidebar{width:236px;gap:20px;padding:18px 16px 20px;scrollbar-gutter:stable}
+#left-sidebar .brand{padding:0 2px}
+.side-label{font-size:11px;letter-spacing:.1em;color:#8d939c;padding:0 2px 4px}
+.side-group{gap:8px}
+#left-sidebar .chip{height:42px;justify-content:flex-start;padding:0 14px;border:1px solid #3a3e45;border-radius:10px;color:#d6d9de;font-size:13.5px;background:transparent;box-shadow:none}
+#left-sidebar .chip:hover{border-color:#6b727c;color:#fff;background:rgba(255,255,255,.05)}
+#left-sidebar .chip[aria-expanded="true"],#left-sidebar .chip.auto-btn-active{border-color:var(--s-accent);background:color-mix(in srgb,var(--s-accent) 12%,transparent);box-shadow:none;color:#fff}
+#left-sidebar .chip svg{width:17px;height:17px}
+.hist-row .chip{justify-content:center}
+#machine-toggle{padding:3px;border-radius:12px}
+#machine-toggle button{height:40px;font-size:14px}
+#units-badge{height:42px;font-size:13px}
+.adv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:42px;padding:0 14px;border:1px dashed #3a3e45;border-radius:10px;background:transparent;color:#aab0b8;font:600 13px 'Inter',sans-serif;cursor:pointer;transition:color .25s ease,border-color .25s ease,background-color .25s ease}
+.adv-h:hover{color:#fff;border-color:#6b727c;background:rgba(255,255,255,.04)}
+.chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.adv.open .chev{transform:rotate(180deg)}
+.adv-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.7,.3,1)}
+.adv.open .adv-b{grid-template-rows:1fr}
+.adv-i{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:18px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .38s cubic-bezier(.2,.7,.3,1),visibility 0s .38s}
+.adv.open .adv-i{visibility:visible;opacity:1;transform:none;padding-top:16px;transition-delay:0s}
+.adv-i{padding-top:0}
+.hint-row{font-size:12.5px}
+/* right sidebar */
+#cheat-sheet-modal{display:flex!important;width:0;border-left-width:0;opacity:0;overflow:hidden;visibility:hidden;transition:width .4s cubic-bezier(.2,.7,.3,1),opacity .3s ease,border-left-width .4s,visibility 0s .4s}
+#cheat-sheet-modal.visible{width:352px;border-left-width:1px;opacity:1;visibility:visible;transition-delay:0s}
+.cheat-sheet-panel{width:352px;flex:none}
+.cheat-sheet-header{padding:18px 16px 12px}
+.cheat-sheet-header button{width:40px;height:40px;font-size:20px}
+.cheat-search-wrap{padding:0 16px 12px}
+#cheat-search{height:44px;font-size:14px;border-radius:10px}
+#cheat-cats{flex-wrap:nowrap;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;gap:6px}
+#cheat-cats::-webkit-scrollbar{display:none}
+#cheat-cats button{flex:none;padding:8px 14px;font-size:13px;min-height:36px;white-space:nowrap}
+#cheat-count{padding:0 18px 10px;font-size:12px}
+.cheat-sheet-content{padding:4px 14px 18px;gap:8px}
+.cheat-category{margin:0 -14px;padding:14px 18px 8px;font-size:11px;letter-spacing:.1em}
+.cheat-item{padding:12px 14px;border-radius:10px;background:transparent;border-color:#33373d}
+.cheat-item:hover{background:rgba(255,255,255,.04);border-color:#555b64}
+.cheat-code{font-size:13.5px}.cheat-desc{font-size:12.5px}
+/* phones and small tablets: menu slides in, cheat sheet is a bottom sheet */
+@media (max-width:860px){
+ #mbar{display:flex;align-items:center;gap:8px;padding:8px 10px;flex:none;background:var(--s-bar);border-bottom:1px solid var(--s-line);font-family:'Inter',sans-serif}
+ #mbar .brand{font-size:21px;margin:0 auto}
+ #mbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #3a3e45;border-radius:10px;background:transparent;color:#e4e6ea;font:600 13px 'Inter',sans-serif;cursor:pointer}
+ #mbar button:hover{border-color:#6b727c}
+ #mbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #sb-backdrop{display:block;position:fixed;inset:0;z-index:880;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+ body.sb-open #sb-backdrop,body.cs-open #sb-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+ #left-sidebar{position:fixed;z-index:900;left:0;top:0;bottom:0;width:min(330px,88vw);max-height:none;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;padding:16px;background:var(--s-bar);border-right:1px solid var(--s-line);border-bottom:0;box-shadow:12px 0 40px rgba(0,0,0,.5);transform:translateX(-104%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.3,1),visibility 0s .4s}
+ body.sb-open #left-sidebar{transform:none;visibility:visible;transition-delay:0s}
+ #left-sidebar .brand{font-size:24px}
+ .sb-top{display:flex;align-items:center;justify-content:space-between}
+ .sb-x{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #3a3e45;border-radius:50%;background:transparent;color:#d6d9de;font-size:22px;cursor:pointer}
+ #left-sidebar .side-group{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+ #left-sidebar .side-label{display:block}
+ #left-sidebar .chip{width:100%;height:48px}
+ #machine-toggle{width:auto}
+ #left-sidebar #shaft-panel{flex:none}
+ #units-badge{height:48px}
+ .hist-row{display:grid}
+ #cheat-sheet-modal{position:fixed;z-index:900;left:0;right:0;bottom:0;top:auto;width:auto;height:min(80vh,80dvh);max-height:none;border-left:0;border-top:1px solid var(--s-line);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5);opacity:1;transform:translateY(106%);transition:transform .42s cubic-bezier(.2,.7,.3,1),visibility 0s .42s}
+ #cheat-sheet-modal.visible{width:auto;transform:none;border-left-width:0}
+ .cheat-sheet-panel{width:100%}
+ .cheat-sheet-header::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#3a3e45}
+ .cheat-sheet-header{position:relative;padding-top:22px}
+}
+@media (prefers-reduced-motion:reduce){#left-sidebar,#cheat-sheet-modal,.adv-b,.adv-i,.chev,#sb-backdrop{transition:none!important}}
+#nl-note{display:grid;grid-template-rows:0fr;flex:none;background:#14171b;border-bottom:1px solid transparent;transition:grid-template-rows .35s cubic-bezier(.2,.7,.3,1),border-color .3s ease;font-family:'Inter',sans-serif}
+#nl-note.on{grid-template-rows:1fr;border-bottom-color:var(--s-line)}
+#nl-note .nl-in{min-height:0;overflow:hidden;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 14px;opacity:0;transition:opacity .3s ease,padding .35s}
+#nl-note.on .nl-in{opacity:1;padding:10px 14px}
+#nl-note-t{flex:1 1 260px;font-size:13px;line-height:1.45;color:#e8c547}
+#nl-note button{min-height:40px;padding:0 14px;border:1px solid #5b93ea;border-radius:9px;background:transparent;color:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer}
+#nl-note button:hover{background:rgba(91,147,234,.14)}
+#nl-note button[hidden]{display:none}
+#nl-note #nl-note-x{border-color:#3a3e45;min-width:40px;padding:0;font-size:18px}
+</style>
+<script>
+(function(){
+  var B=document.body,$=function(i){return document.getElementById(i)},mq=matchMedia('(max-width: 860px)');
+  var adv=$('adv'),ah=$('adv-h');
+  function setAdv(o,keep){adv.classList.toggle('open',o);ah.setAttribute('aria-expanded',String(o));if(!keep)try{localStorage.setItem('sc.adv',o?'1':'0')}catch(e){}}
+  ah.addEventListener('click',function(){setAdv(!adv.classList.contains('open'))});
+  try{if(localStorage.getItem('sc.adv')==='1')setAdv(true,true)}catch(e){}
+  function menu(o){B.classList.toggle('sb-open',o);$('mb-menu').setAttribute('aria-expanded',String(o))}
+  $('mb-menu').addEventListener('click',function(){menu(true)});
+  $('sb-close').addEventListener('click',function(){menu(false)});
+  $('mb-cheat').addEventListener('click',function(){$('cheat-sheet-btn').click()});
+  $('sb-backdrop').addEventListener('click',function(){menu(false);if($('cheat-sheet-modal').classList.contains('visible'))$('close-cheat-sheet').click()});
+  ['cheat-sheet-btn','my-shortcuts-btn','debug-btn','guideBtn','shaft-wizard','shaft-go'].forEach(function(i){var e=$(i);if(e)e.addEventListener('click',function(){if(mq.matches)setTimeout(function(){menu(false)},60)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.classList.contains('sb-open'))menu(false)});
+  var cs=$('cheat-sheet-modal');function sync(){B.classList.toggle('cs-open',cs.classList.contains('visible')&&mq.matches)}
+  new MutationObserver(sync).observe(cs,{attributes:true,attributeFilter:['class']});sync();mq.addEventListener('change',function(){sync();menu(false)});
+  /* guided tour: open the menu / the More options area when a step points into it */
+  var gt=$('gd-title');if(gt)new MutationObserver(function(){var t=gt.textContent;var inside=/machine|Units|Semicolons|Step shaft/i.test(t);if(/Semicolons/i.test(t))setAdv(true,true);if(mq.matches)menu(inside)}).observe(gt,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body>
