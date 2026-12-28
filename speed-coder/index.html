@@ -8,6 +8,7 @@
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPEED CODER</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Cpath d='M10 6v20M22.500 6 11.500 17.200M14.800 14 23 26' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -156,14 +157,14 @@
   #highlight { position: absolute; inset: 0; font-family: var(--font-mono); font-size: 13px; line-height: 22px; padding: 12px 16px; white-space: pre; overflow: hidden; pointer-events: none; font-style: italic; text-transform: uppercase; color: transparent; }
   #editor { position: absolute; inset: 0; background: transparent; color: transparent; caret-color: #ffffff99; font-family: var(--font-mono); font-size: 13px; line-height: 22px; padding: 12px 16px; border: none; outline: none; resize: none; overflow-y: scroll; overflow-x: auto; white-space: pre; tab-size: 4; font-style: italic; text-transform: uppercase; -webkit-text-fill-color: transparent; }
   #editor::selection { background: #56b6c240; -webkit-text-fill-color: transparent; }
-  /* a line that changes by itself: the old text goes up and out, the new one comes in word by word, the lines below glide to their place */
+  /* a line that changes by itself: the old text fades, the new one types itself in, the lines below glide to their place */
   .mv-l { height: 22px; position: relative; }
-  .mv-o { position: absolute; left: 0; top: 0; animation: mvOut .26s cubic-bezier(.4,0,.6,1) both; animation-delay: calc(var(--e) * -1ms); }
-  .mv-t { display: inline-block; white-space: pre; animation: mvIn .4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--k) * 28ms + 90ms - var(--e) * 1ms); }
+  .mv-o { position: absolute; left: 0; top: 0; animation: mvOut .11s ease-out both; animation-delay: calc(var(--e) * -1ms); }
   .mv-r { animation: mvGo .3s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--e) * -1ms); }
   .mv-u { animation: smIn .3s ease both; animation-delay: calc(var(--e) * -1ms); }
-  @keyframes mvOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-9px); } }
-  @keyframes mvIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+  t-c, t-h, .tw-c { visibility: hidden; }
+  t-c.on, .tw-c.on { visibility: visible; }
+  @keyframes mvOut { from { opacity: 1; } to { opacity: 0; } }
   @keyframes mvGo { from { transform: translateY(var(--s)); } to { transform: none; } }
   .t-g { color: var(--syn-gcode); }
   .t-m { color: var(--syn-mcode); }
@@ -751,12 +752,10 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
 
   function updateUnitsBadge() {
     currentUnits = GcodeConverter.detectUnits(editor.value);
-    const b = document.getElementById('units-badge');
-    if (currentUnits === 'inch') { b.textContent = 'INCH (G20)'; b.className = 'inch'; }
-    else if (currentUnits === 'metric') { b.textContent = 'METRIC (G21)'; b.className = 'metric'; }
-    else { b.textContent = 'UNITS ?'; b.className = ''; }
+    const b = document.getElementById('units-badge'), t = currentUnits === 'inch' ? 'INCH (G20)' : currentUnits === 'metric' ? 'METRIC (G21)' : 'UNITS ?';
+    if (b.textContent === t) return;
+    b.textContent = t; b.className = currentUnits === 'inch' || currentUnits === 'metric' ? currentUnits : ''; typeIn([b]);
   }
-
   function fmtNum(numStr) { return GcodeConverter.fmtNum(numStr); }
   function applyUnitFormat(str) {
     if (!currentUnits) return str;
@@ -832,29 +831,75 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
     hlInner.style.transform = `translate(${-editor.scrollLeft}px, ${y}px)`;
   }
 
-  /* What the page itself writes into the program (Enter, a suggestion, a button, undo) moves, what you type does not. mvBase: the text before the change, taken when the value is set; mv: the move that is running. */
-  const mvStill = matchMedia('(prefers-reduced-motion: reduce)'), MV_MAX = 12, MV_MS = 900; let mvBase = null, mvAt = 0, mv = null, mvEnd = 0;
+  /* What the page itself writes into the program (Enter, a suggestion, a button, undo) types itself in letter by letter, what you type is there at once. The timing is that of the portfolio page.
+     mvBase: the text before the change, taken when the value is set. mv: the change that is running, mv.tw: its lines { i: line, text, from: letters that stay, n: letters to come, old: text that fades, t0, each }. */
+  const mvStill = matchMedia('(prefers-reduced-motion: reduce)'), MV_MAX = 12, TW_GAP = 42, twMs = n => Math.min(10, 260 / Math.max(1, n)) * 3.5; let mvBase = null, mvAt = 0, mv = null, mvEnd = 0, twRaf = 0;
   { const d = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
     Object.defineProperty(editor, 'value', { configurable: true, get() { return d.get.call(this); }, set(v) { const o = d.get.call(this); if (o !== v && !mvStill.matches && (mvBase === null || performance.now() - mvAt > 60)) { mvBase = o; mvAt = performance.now(); } d.set.call(this, v); } }); }
   function mvStart() {
-    const a = mvBase.split('\n'), b = edLines, late = performance.now() - mvAt > 60; mvBase = null; if (late) return;
+    const a = mvBase.split('\n'), b = edLines, now = performance.now(), late = now - mvAt > 60; mvBase = null; if (late) return;
     let p = 0, s = 0; const m = Math.min(a.length, b.length); while (p < m && a[p] === b[p]) p++; while (s < m - p && a[a.length - 1 - s] === b[b.length - 1 - s]) s++;
-    const old = a.slice(p, a.length - s), n = b.length - s - p; clearTimeout(mvEnd); mv = null; if (!old.length && !n) return;
-    if (old.length > MV_MAX || n > MV_MAX) {   // a whole new program: the old picture fades out under the new one
-      const g = hlInner.cloneNode(true); g.style.cssText += ';position:absolute;left:16px;top:12px'; highlight.appendChild(g); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
-      hlInner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)' }); return;
+    const old = a.slice(p, a.length - s), n = b.length - s - p, shift = n - old.length;
+    const tw = (mv ? mv.tw : []).filter(w => w.t0 + w.n * w.each > now && (w.i < p || w.i >= a.length - s)).map(w => w.i < p ? w : Object.assign({}, w, { i: w.i + shift }));   // lines that are still being typed go on
+    clearTimeout(mvEnd); mv = null; if (!old.length && !n && !tw.length) return;
+    const whole = shift !== 0 && (old.length > MV_MAX || n > MV_MAX), top = Math.floor(editor.scrollTop / LINE_H) - 1, end = top + Math.ceil((editor.clientHeight || 600) / LINE_H) + 3, rows = [];
+    if (whole && old.some(t => t.trim())) {   // a whole new program: the old picture fades out under the new one
+      const g = hlInner.cloneNode(true); g.style.cssText += ';position:absolute;left:16px;top:12px'; highlight.appendChild(g); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
     }
-    mv = { at: p, old, n, shift: n - old.length, t: performance.now() }; mvEnd = setTimeout(() => { mv = null; syncHighlight(); }, MV_MS);
+    for (let i = p; i < p + n; i++) {
+      const text = b[i], o = whole ? undefined : old[i - p]; if (o === text || i < top || i > end) continue;   // only lines on the screen are typed, the others are simply there
+      const A = [...(o || '').toUpperCase()], B = [...text.toUpperCase()]; let from = 0; while (from < A.length && from < B.length && A[from] === B[from]) from++;
+      if (from < B.length || from < A.length) rows.push({ i, text, from, n: B.length - from, old: A.length > from && o.trim() ? o : '' });
+    }
+    const gap = Math.min(TW_GAP, 1000 / Math.max(1, rows.length)); rows.forEach((w, k) => { w.each = twMs(w.n); w.t0 = now + (w.old || whole ? 90 : 0) + k * gap; });
+    mv = { at: p, old: whole ? [] : old, n, shift: whole ? 0 : shift, t: now, tw: tw.concat(rows).sort((x, y) => x.i - y.i) };
+    mvEnd = setTimeout(() => { mv = null; syncHighlight(); }, Math.max(320, ...mv.tw.map(w => w.t0 + w.n * w.each - now)) + 40);
+  }
+  // the letters of a coloured line, each in the tag f(k) gives it ('' = none)
+  function twLetters(html, f) { let k = 0; return html.replace(/<[^>]*>|&#?\w+;|[^<]/gu, m => { if (m[0] === '<') return m; const t = f(k++); return t ? '<' + t + '>' + m + '</' + t + '>' : m; }); }
+  function mvLines(from, to) {
+    let h = '', a = from; const plain = i => { if (i > a) h += '<div style="height:' + (i - a) * LINE_H + 'px">' + highlightCode(edLines.slice(a, i).join('\n')) + '</div>'; a = i + 1; };
+    for (const w of mv.tw) if (w.i >= from && w.i < to && edLines[w.i] === w.text) {
+      plain(w.i); h += '<div class="mv-l" data-w="' + w.i + '">' + (w.old ? '<span class="mv-o">' + twLetters(highlightLine(w.old), k => k < w.from ? 't-h' : '') + '</span>' : '') + twLetters(highlightLine(w.text), k => k < w.from ? '' : 't-c') + '</div>';
+    }
+    plain(to); return h;
   }
   function mvHtml(first, last) {
-    const e = Math.round(performance.now() - mv.t), p = Math.max(first, mv.at), q = Math.min(last + 1, Math.max(p, mv.at + mv.n)), head = edLines.slice(first, p), rest = edLines.slice(q, last + 1); let k = 0;
-    const ghost = (t, y) => t.trim() ? '<span class="mv-o" style="top:' + y + 'px">' + highlightLine(t) + '</span>' : '';
-    let h = head.length ? '<div style="height:' + head.length * LINE_H + 'px">' + highlightCode(head.join('\n')) + '</div>' : '';
-    for (let i = p; i < q; i++) { const o = mv.old[i - mv.at], t = edLines[i]; h += '<div class="mv-l">' + (o === t ? highlightLine(t) : (o === undefined ? '' : ghost(o, 0)) + highlightLine(t).replace(/<span class="/g, () => '<span style="--k:' + Math.min(k++, 14) + '" class="mv-t ')) + '</div>'; }
-    if (mv.old.length > mv.n) h += '<div style="height:0;position:relative">' + mv.old.slice(mv.n).map((t, i) => ghost(t, i * LINE_H)).join('') + '</div>';
-    if (rest.length) h += '<div class="' + (mv.shift ? 'mv-r' : '') + '" style="--s:' + -mv.shift * LINE_H + 'px">' + highlightCode(rest.join('\n')) + '</div>';
+    const e = Math.round(performance.now() - mv.t), q = Math.max(first, Math.min(last + 1, mv.at + mv.n));
+    let h = mvLines(first, q);
+    if (mv.old.length > mv.n) h += '<div style="height:0;position:relative">' + mv.old.slice(mv.n).map((t, i) => t.trim() ? '<span class="mv-o" style="top:' + i * LINE_H + 'px">' + highlightLine(t) + '</span>' : '').join('') + '</div>';
+    if (q <= last) h += '<div class="' + (mv.shift ? 'mv-r' : '') + '" style="--s:' + -mv.shift * LINE_H + 'px">' + mvLines(q, last + 1) + '</div>';
     return '<div style="--e:' + e + '">' + h + '</div>';
   }
+  function twWire() { for (const w of mv.tw) { const el = hlInner.querySelector('[data-w="' + w.i + '"]'); w.el = el ? [...el.getElementsByTagName('t-c')] : []; w.k = 0; } if (!twRaf) twStep(); else twShow(); }
+  function twShow() { const now = performance.now(); let more = false; for (const w of mv.tw) { const k = Math.max(0, Math.min(w.n, Math.floor((now - w.t0) / w.each) + 1)); while (w.k < k) { const c = w.el[w.k++]; if (c) c.className = 'on'; } if (k < w.n) more = true; } return more; }
+  function twStep() { twRaf = mv && twShow() ? requestAnimationFrame(twStep) : 0; }
+
+  /* any other text that a conversion changes types itself in the same way: number fields, the list of coordinates, the picture of the shaft, the unit badge */
+  const twJobs = new Set(); let twGo = 0;
+  function twTick() {
+    twGo = 0; const now = performance.now();
+    for (const j of twJobs) { const k = Math.max(0, Math.min(j.n, Math.floor((now - j.t0) / j.each) + 1)); if (k !== j.k) { const o = Math.max(0, j.k); j.k = k; if (j.show(k, o) === false) { twJobs.delete(j); continue; } } if (k >= j.n) { twJobs.delete(j); if (j.end) j.end(); } }
+    if (twJobs.size) twGo = requestAnimationFrame(twTick);
+  }
+  function typeIn(list) {
+    if (mvStill.matches) return; let t0 = performance.now();
+    const add = (n, show, end) => { if (n) { twJobs.add({ n, show, end, t0, k: -1, each: twMs(n) }); t0 += TW_GAP; } };
+    for (const el of list) {
+      if (el.tagName === 'INPUT') {   // a field you click into or that gets another number is finished at once
+        const v = el.value; let mine = ''; if (!v || el === document.activeElement) continue; el.value = '';
+        add(v.length, k => { if (el.value !== mine) return false; if (el === document.activeElement) { el.value = v; return false; } mine = el.value = v.slice(0, k); }); el.addEventListener('focus', () => { if (el.value === mine && mine !== v) mine = el.value = v; }, { once: true });
+        continue;
+      }
+      const html = el.innerHTML; if (!el.textContent.trim()) continue;
+      el.innerHTML = el.namespaceURI.endsWith('svg') ? twLetters(html, () => 'tspan').replace(/<tspan>/g, '<tspan class="tw-c">') : twLetters(html, () => 't-c');
+      const mark = el.firstChild, L = [...el.querySelectorAll('t-c,.tw-c')], lines = [[]]; for (const c of L) { lines[lines.length - 1].push(c); if (c.textContent === '\n') lines.push([]); }
+      const full = lines.filter(x => x.length); let left = full.length; full.forEach(x => add(x.length, (k, o) => { for (; o < k; o++) x[o].classList.add('on'); }, () => { if (!--left && el.firstChild === mark) el.innerHTML = html; }));   // all there: plain text again
+    }
+    if (!twGo) twTick();
+  }
+  // f changes numbers; whatever shows something else afterwards types itself in
+  function typeChanged(els, f) { const key = e => e.tagName === 'INPUT' ? e.value : e.textContent, was = els().map(key); f(); typeIn(els().filter((e, i) => key(e) !== was[i])); }
 
   function renderWindow() {
     const n = edLines.length;
@@ -865,7 +910,7 @@ body{display:flex;flex-direction:column}#app{flex:1 1 auto;min-height:0;height:a
       let nums = '';
       for (let i = first; i <= last; i++) nums += (i > first ? '\n' : '') + (mv && mv.shift > 0 && i === n - mv.shift ? '<span class="mv-u" style="--e:' + Math.round(performance.now() - mv.t) + '">' : '') + (i + 1);
       numsInner.innerHTML = nums;   // (digits only)
-      hlInner.innerHTML = mv ? mvHtml(first, last) : highlightCode(edLines.slice(first, last + 1).join('\n'));
+      hlInner.innerHTML = mv ? mvHtml(first, last) : highlightCode(edLines.slice(first, last + 1).join('\n')); if (mv) twWire();
       winFirst = first; winLast = last; winDirty = false;
     }
     positionWindow();
@@ -1881,7 +1926,7 @@ G42 turn to X1.2 Z-1. at .005`
     }
     st.units = u;
   }
-  function shaftUnits(u) { shaftConvert(shaft, u); shaftStepsEl.innerHTML = ''; renderShaft(); }
+  function shaftUnits(u) { if (u !== shaft.units) typeChanged(() => [...shaftStepsEl.querySelectorAll('input'), shaftStockEl, shaftPtsEl, ...shaftSvg.querySelectorAll('text')], () => { shaftConvert(shaft, u); shaftStepsEl.innerHTML = ''; renderShaft(); }); }
   // a new step after the last: a little bigger, the same length
   function shaftNextStep(st) {
     const last = st.steps[st.steps.length - 1];
@@ -1998,7 +2043,7 @@ G42 turn to X1.2 Z-1. at .005`
       wzRenderPage(); const f = wzForm.querySelector(`[data-f="${k}S"]`); if (f) f.focus({ preventScroll: true }); return;
     }
     const un = e.target.closest('[data-units]');
-    if (un) { shaftConvert(wz, un.dataset.units); wzRenderPage(); return; }
+    if (un) { typeChanged(() => [...wzForm.querySelectorAll('input'), wzPts, ...wzSvg.querySelectorAll('text')], () => { shaftConvert(wz, un.dataset.units); wzRenderPage(); }); return; }
     const ct = e.target.closest('[data-count]');
     if (ct) {
       if (+ct.dataset.count > 0 && wz.steps.length < SHAFT_MAX_STEPS) wz.steps.push(shaftNextStep(wz));
